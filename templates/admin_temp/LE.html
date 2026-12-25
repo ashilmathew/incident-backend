@@ -1,0 +1,39 @@
+{% extends 'index.html' %}
+{% block body %}
+<form method="post" action="/sLE">
+{% csrf_token %}
+<table border="1" class="table">
+<tr>
+    <td>Name</td>
+    <td colspan="5"><input type="text" name="s" class="form-control"></td>
+    <td><input type="submit" value="Search" class="btn btn-primary"></td>
+</tr>
+    <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Phone Number</th>
+        <th>Email</th>
+        <th>Place</th>
+        <th>Post</th>
+        <th></th>
+    </tr>
+    {% for i in val %}
+    <tr>
+        <td><img src="{% if i.image %}{{ i.image.url }}{% endif %}" width="100" height="100"><br/> {{ i.fname }} {{ i.lname }}</td>
+        <td>{{ i.gender }}</td>
+        <td>{{ i.phone_no }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.place }}</td>
+        <td>{{ i.post }}</td>
+        <td>{% if i.LOGIN.type == 'LE' %}<button type="submit" formaction="/blockle/{{ i.LOGIN.id }}" class="btn btn-danger">Block</button> {% else %} <button type="submit" formaction="/unblockle/{{ i.LOGIN.id }}" class="btn btn-success">UnBlock</button>{% endif %}</td>
+    </tr>
+    {% endfor %}
+<tr>
+    <td colspan="7">
+        <div align="center">
+        <a href="/AddLE" class="btn btn-secondary">Add New</a></div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'le.html' %}
+{% block body %}
+<form method="post" action="/sui">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th colspan="2"><div align="center"><img src="{% if i.image %}{{ i.image.url }}{% endif %}" width="200" height="200"/> </div> </th>
+
+    </tr>
+    <tr>
+    <th>Name</th><td>{{ i.fname }} {{ i.lname }}</td>
+    </tr>
+
+    <tr>
+    <th>Gender</th><td>{{ i.gender }}</td>
+    </tr>
+
+    <tr>
+    <th>Phone No</th><td>{{ i.phone_no }}</td>
+    </tr>
+
+    <tr>
+    <th>Email</th><td>{{ i.email }}</td>
+    </tr>
+</table>
+</form>
+{% endblock %}

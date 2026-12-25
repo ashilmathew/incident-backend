@@ -1,0 +1,22 @@
+{% extends 'le.html' %}
+{% block body %}
+<h3>Crime forecast for {{ next_day }}</h3>
+<p>Linear regression on the last {{ days }} days of data in the sample dataset.</p>
+<img src="data:image/png;base64,{{ chart }}" alt="Daily reports and trend line for the most common crime categories" style="max-width:100%"/>
+<table border="1" class="table">
+    <tr>
+        <th>Category</th>
+        <th>Daily average</th>
+        <th>Forecast</th>
+        <th>Trend</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{ r.category }}</td>
+        <td>{{ r.average }}</td>
+        <td>{{ r.forecast }}</td>
+        <td>{{ r.trend }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

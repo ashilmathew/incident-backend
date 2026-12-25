@@ -1,0 +1,53 @@
+{% extends 'index.html' %}
+{% block body %}
+<form method="post" action="insEmergency" enctype="multipart/form-data">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th>First Name</th>
+        <td><input type="text" name="fn"  class="form-control" required/></td>
+
+    </tr>
+    <tr>
+        <th>Last Name</th>
+        <td><input type="text" name="ln"  class="form-control" required/></td>
+
+    </tr> <tr>
+        <th>Image</th>
+        <td><input type="file" name="f" class="form-control" required/></td>
+
+    </tr>
+  <tr>
+        <th>Gender</th>
+        <td><input type="radio" name="gen" value="Male"> Male<input type="radio" name="gen" value="Female"> Female</td>
+
+    </tr>
+  <tr>
+        <th>Email</th>
+        <td><input type="text" name="em" class="form-control" required/></td>
+
+    </tr><tr>
+        <th>Phone No</th>
+        <td><input type="text" name="ph" class="form-control" required/></td>
+
+    </tr><tr>
+        <th>Username</th>
+        <td><input type="text" name="un" class="form-control" required/></td>
+
+    </tr><tr>
+        <th>Password</th>
+        <td><input type="password" name="pwd" class="form-control" required/></td>
+
+    </tr>
+
+<tr>
+    <td colspan="2">
+        <div align="center">
+        <input type="submit" value="Add" class="btn btn-primary"/>
+        </div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

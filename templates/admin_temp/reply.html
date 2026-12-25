@@ -1,0 +1,26 @@
+{% extends 'index.html' %}
+{% block body %}
+<form method="post" action="/reply1" enctype="multipart/form-data">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th>Reply</th>
+        <td>
+            <textarea type="text" name="r" class="form-control" required></textarea>
+            <input type="hidden" name="id" value="{{ val }}"/>
+        </td>
+
+    </tr>
+
+
+<tr>
+    <td colspan="2">
+        <div align="center">
+        <input type="submit" value="Send" class="btn btn-primary"/>
+        </div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

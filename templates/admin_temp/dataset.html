@@ -1,0 +1,30 @@
+{% extends 'index.html' %}
+{% block body %}
+<form method="post" action="/sEmergency">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th>Question</th>
+        <th>Answer</th>
+
+        <th></th>
+    </tr>
+    {% for i in val %}
+    <tr>
+
+        <td>{{ i.question }}</td>
+        <td>{{ i.answer }}</td>
+
+        <td> <button type="submit" formaction="/delete/{{ i.id }}" class="btn btn-success">Delete</button></td>
+    </tr>
+    {% endfor %}
+<tr>
+    <td colspan="5">
+        <div align="center">
+        <a href="/Addds" class="btn btn-secondary">Add New</a></div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

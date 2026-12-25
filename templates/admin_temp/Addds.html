@@ -1,0 +1,27 @@
+{% extends 'index.html' %}
+{% block body %}
+<form method="post" action="adq" enctype="multipart/form-data">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th>Question</th>
+        <td><input type="text" name="q"  class="form-control" required/></td>
+
+    </tr>
+    <tr>
+        <th>Answer</th>
+        <td><input type="text" name="a"  class="form-control" required/></td>
+
+    </tr>
+
+<tr>
+    <td colspan="2">
+        <div align="center">
+        <input type="submit" value="Add" class="btn btn-primary"/>
+        </div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

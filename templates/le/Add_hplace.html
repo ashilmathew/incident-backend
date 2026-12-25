@@ -1,0 +1,32 @@
+{% extends 'le.html' %}
+{% block body %}
+<form method="post" action="adhp" enctype="multipart/form-data">
+{% csrf_token %}
+<table border="1" class="table">
+
+    <tr>
+        <th>Place</th>
+        <td><input type="text" name="p"  class="form-control" required/></td>
+
+    </tr>
+    <tr>
+        <th>Latitude</th>
+        <td><input type="text" name="lat"  class="form-control" required/></td>
+
+    </tr>
+ <tr>
+        <th>Longitude</th>
+        <td><input type="text" name="lon"  class="form-control" required/></td>
+
+    </tr>
+
+<tr>
+    <td colspan="2">
+        <div align="center">
+        <input type="submit" value="Add" class="btn btn-primary"/>
+        </div>
+    </td>
+</tr>
+</table>
+</form>
+{% endblock %}

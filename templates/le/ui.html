@@ -1,0 +1,31 @@
+{% extends 'le.html' %}
+{% block body %}
+<form method="post" action="/sui">
+{% csrf_token %}
+<table border="1" class="table">
+<tr>
+    <td>Crime</td>
+    <td colspan="3"><input type="text" name="s" class="form-control" value="{{ s }}"></td>
+    <td><input type="submit" value="Search" class="btn btn-primary"></td>
+</tr>
+    <tr>
+        <th>Crime</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Location</th>
+
+        <th></th>
+    </tr>
+    {% for i in val %}
+    <tr>
+        <td>{{ i.CR.crime }}</td>
+        <td>{{ i.CR.description }}</td>
+        <td>{{ i.CR.date }}</td>
+        <td><a href="https://maps.google.com/?q={{ i.CR.latitude }},{{ i.CR.longitude }}">Track</a></td>
+
+        <td><a href="/uir/{{ i.CR.id }}" class="btn btn-primary">User Identity </a> </td>
+    </tr>
+    {% endfor %}
+</table>
+</form>
+{% endblock %}

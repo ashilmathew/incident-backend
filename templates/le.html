@@ -1,0 +1,152 @@
+
+{% load static %}
+
+<html lang="en">
+
+<head>
+  <!-- Required meta tags --> 
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>IR</title>
+  <!-- base:css -->
+  <link rel="stylesheet" href="{% static 'main/vendors/mdi/css/materialdesignicons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'main/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'main/vendors/base/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'main/vendors/font-awesome/css/font-awesome.min.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% static 'main/images/favicon.png' %}" />
+</head>
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo" href="#">Incident Reporting</a>
+        <a class="navbar-brand brand-logo-mini" href="#">Incident Reporting</a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+
+       
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item dropdown d-lg-flex d-none">
+                <a href="/logout" ><button type="button" class="btn btn-info font-weight-bold">Logout</button></a>
+            </li>
+         
+        </ul>
+       
+      </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+      <!-- partial:partials/_sidebar.html -->
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <div class="user-profile">
+          <div class="user-image">
+            <img src="{% static 'main/images/admin.jpg' %}">
+          </div>
+
+        </div>
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/lehome">
+              <i class="icon-box menu-icon"></i>
+              <span class="menu-title">Dashboard</span>
+            </a>
+          </li>
+
+
+
+
+
+
+
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+              <i class="icon-disc menu-icon"></i>
+              <span class="menu-title">Manage</span>
+              <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="ui-basic">
+              <ul class="nav flex-column sub-menu">
+                <li class="nav-item"> <a class="nav-link" href="/hplace">Hot Spot</a></li>
+                <li class="nav-item"> <a class="nav-link" href="/splace">Safe Spot</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/crime">
+              <i class="icon-pie-graph menu-icon"></i>
+              <span class="menu-title">Crime</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/ui">
+              <i class="icon-command menu-icon"></i>
+              <span class="menu-title">User Identity</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/le_feedback">
+              <i class="icon-help menu-icon"></i>
+              <span class="menu-title">Feedback</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/forecast">
+              <i class="icon-book menu-icon"></i>
+              <span class="menu-title">Forecasting</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+        <div align="center">
+            {% block body %}
+            {% endblock %}
+        </div>
+        </div>
+        <!-- content-wrapper ends -->
+        <!-- partial:partials/_footer.html -->
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
+            <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap dashboard templates</a> from Bootstrapdash.com</span>
+          </div>
+          <span class="text-muted d-block text-center text-sm-left d-sm-inline-block mt-2">Distributed By: <a href="https://www.themewagon.com/" target="_blank">ThemeWagon</a></span> 
+        </footer>
+        
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+  <!-- container-scroller -->
+
+  <!-- base:js -->
+  <script src="{% static 'main/vendors/base/vendor.bundle.base.js' %}"></script>
+  <!-- endinject -->
+  <!-- Plugin js for this page-->
+  <!-- End plugin js for this page-->
+  <!-- inject:js -->
+  <script src="{% static 'main/js/off-canvas.js' %}"></script>
+  <script src="{% static 'main/js/hoverable-collapse.js' %}"></script>
+  <script src="{% static 'main/js/template.js' %}"></script>
+  <!-- endinject -->
+  <!-- plugin js for this page -->
+  <!-- End plugin js for this page -->
+  <!-- Custom js for this page-->
+  <!-- End custom js for this page-->
+</body>
+
+</html>
+

@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+.idea/
+db.sqlite3
+media/
+assets/
+*.sql
+IR/train.csv
